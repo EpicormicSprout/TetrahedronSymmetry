@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S₄ Symmetry Group of the Tetrahedron</title>
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar with Banner -->
+    <header id="navbar">
+        <div class="banner-wrapper">
+            <img src="The_Symmetry_of_a_Tetrahedron.png" alt="Banner" class="banner-image">
+        </div>
+        <nav class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#motivation" title="Philosophy">Φ</a></li>
+                <li><a href="#definitions" title="Mathematics">÷</a></li>
+                <li><a href="#theorem" title="Proof">∎</a></li>
+                <li><a href="#connections" title="Structure">⊞</a></li>
+                <li><a href="#visualization" title="Visualization">▲</a></li>
+                <li><a href="#applications" title="Nature & Science">⊕</a></li>
+                <li><a href="#references" title="Paper">⎗</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Motivation: Philosophy - Mathematics -->
+        <section id="motivation" class="section">
+            <h1>Φ Philosophical Foundations</h1>
+            
+            <!-- Plato Quote Section -->
+            <div class="quote-section">
+                <blockquote class="plato-quote">
+                    "[...] for we see the same thing both as one, and as an unlimited multiplicity, at the same time." <cite>Plato, <em>Republic</em>, Book VII</cite>
+                </blockquote>
+            </div>
+            
+            <div class="content-box">
+                <div class="text-image-layout">
+                    <div class="image-content">
+                        <img src="SD.png" alt="Same and Different" class="section-image">
+                    </div>
+                    <div class="text-content">
+                        <h2>The Act of Reason: Same and Different</h2>
+                        <p>At the basis of mathematical thought lies the fundamental act of reason: identifying what is the <strong> same</strong> and what is <strong>different</strong>. This cognitive act forms the foundation upon which mathematical understanding is built.</p>
+                        
+                        <p>When we learn to count, we recognize that three apples and three oranges share something essential despite their differences. When we learn geometry, we see that a square rotated 90° is somehow "the same" as itself. This capacity to perceive unity within diversity, to see "the same thing both as one, and as an unlimited multiplicity," as Plato observed, is the move from mere perception to abstract thought.</p>
+                    </div>
+                </div>
+                
+                <div class="text-image-layout">
+                    <div class="image-content">
+                        <img src="rubik.png" alt="Rubik's Cube" class="section-image">
+                    </div>
+                    <div class="text-content">
+                        <h2>Abstract Algebra</h2>
+                        <p><strong>Abstract Algebra</strong> takes this fundamental act of reason and elevates it to a systematic discipline. Rather than studying numbers or shapes directly, it asks: <em>What makes different mathematical structures the same?</em></p>
+                        
+                        <p>Different collections of objects (the symmetries of a tetrahedron, permutations of four items, solutions to polynomial equations) may appear unrelated. Yet, abstract algebra reveals they share an underlying <strong>group structure</strong>, making them fundamentally mathematically identical. This realization, that seemingly disparate phenomena are "the same", is the value of abstraction.</p>
+                    </div>
+                </div>
+                
+                <div class="text-image-layout">
+                    <div class="image-content">
+                        <img src="tet.jpg" alt="Tetrahedron" class="section-image">
+                    </div>
+                    <div class="text-content">
+                        <h2>Why the Tetrahedron?</h2>
+                        <p>The regular tetrahedron serves as an intuitive gateway into this abstract world because its symmetries are:</p>
+                        <ul>
+                            <li><strong>Visualizable:</strong> We can see and manipulate rotations and reflections</li>
+                            <li><strong>Finite:</strong> All 24 symmetries can be enumerated</li>
+                            <li><strong>Fundamental:</strong> The tetrahedron is the simplest 3D solid, a natural building block</li>
+                            <li><strong>Ubiquitous:</strong> Its group structure appears throughout science and nature</li>
+                        </ul>
+                        
+                        <p>By studying how the tetrahedron can be moved while remaining "the same," we enter group theory, where the abstract becomes concrete.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rigorous Definitions -->
+        <section id="definitions" class="section">
+            <h1>÷ Mathematical Foundations</h1>
+            
+            <div class="content-box">
+                <h2>Core Definitions</h2>
+                
+                <div class="definition-grid">
+                    <div class="definition-card">
+                        <h3>Group</h3>
+                        <p>A <strong>group</strong> (G, ∘) is a set G equipped with a binary operation ∘ satisfying:</p>
+                        <ul>
+                            <li><strong>Closure:</strong> For all a, b ∈ G, we have a ∘ b ∈ G</li>
+                            <li><strong>Associativity:</strong> For all a, b, c ∈ G, (a ∘ b) ∘ c = a ∘ (b ∘ c)</li>
+                            <li><strong>Identity:</strong> There exists e ∈ G such that e ∘ a = a ∘ e = a for all a ∈ G</li>
+                            <li><strong>Inverses:</strong> For each a ∈ G, there exists a⁻¹ ∈ G such that a ∘ a⁻¹ = a⁻¹ ∘ a = e</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="definition-card">
+                        <h3>Homomorphism & Isomorphism</h3>
+                        <p>A <strong>homomorphism</strong> φ: G → H between groups preserves structure: φ(ab) = φ(a)φ(b) for all a, b ∈ G.</p>
+                        <p>An <strong>isomorphism</strong> is a bijective homomorphism. Groups G and H are <strong>isomorphic</strong> (G ≅ H) if there exists an isomorphism between them-they are "the same" group in different forms.</p>
+                    </div>
+                    
+                    <div class="definition-card">
+                        <h3>Symmetric Group S_n</h3>
+                        <p>A <strong>permutation</strong> of a set X is a bijection σ: X → X. The set of all permutations of {1, 2, ..., n} forms the <strong>symmetric group S_n</strong> under composition.</p>
+                        <p><strong>Cycle notation:</strong> (123) means 1 → 2 → 3 → 1. A <strong>transposition</strong> is a 2-cycle like (12).</p>
+                        <p>The <strong>alternating group A_n</strong> ⊂ S_n consists of all <strong>even permutations</strong> (products of an even number of transpositions).</p>
+                    </div>
+                    
+                    <div class="definition-card">
+                        <h3>Geometric Definitions</h3>
+                        <p>An <strong>isometry</strong> of ℝ³ is a distance-preserving map. A <strong>rigid motion</strong> is an isometry that preserves orientation and handedness.</p>
+                        <p>A <strong>regular tetrahedron</strong> T has four vertices, six edges of equal length, and four congruent equilateral triangular faces.</p>
+                        <p>The <strong>symmetry group</strong> G_T consists of all isometries mapping T to itself.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Theorem and Proof -->
+        <section id="theorem" class="section">
+            <h1>∎ The Main Result</h1>
+            
+            <div class="content-box theorem-box">
+                <h2>Theorem:<br class="mobile-break"> G_T ≅ S₄</h2>
+                <p class="theorem-statement">The symmetry group of a regular tetrahedron is isomorphic to S₄, the symmetric group on 4 elements.</p>
+            </div>
+            
+            <div class="content-box">
+                <h2>Proof</h2>
+                
+                <div class="rotation-section identity-section">
+                    <div class="rotation-content">
+                        <h3>Part 1: Rotational Symmetries Form A₄</h3>
+                        <p>Because every symmetry g ∈ G_T permutes the tetrahedron's vertices, by definition of a symmetric group, this induces a map Ψ: G_T → S₄ where Ψ(g) is the permutation showing where g sends each vertex.</p>
+                        <p><strong>Associativity:</strong> Since symmetries are functions and function composition is always associative, G_T automatically satisfies the associativity axiom.</p>
+                        <p>Let<strong> Rot(T) </strong> denote the subgroup of rotations (orientation-preserving symmetries). We enumerate all rotations:</p>
+                        
+                        <p><strong>Type 1: Identity (1 rotation)</strong></p>
+                        <ul>
+                            <li>The trivial rotation (do nothing)</li>
+                        </ul>
+                        
+                        <p><strong>Key Observation:</strong> Since there is only one unique permutation that fixes (doesn't move) all four vertices, this must be the identity. This meets the necessary and sufficient conditions for a trivial kernel, proving Ψ is <strong>injective</strong>.</p>
+                    </div>
+                    <div class="rotation-diagram-container">
+                        <svg viewBox="0 0 400 300" class="tetrahedron-diagram section-image">
+                            <!-- v1: bottom left, v2: bottom right, v3: top back, v4: top front -->
+                            
+                            <!-- Only v2-v3 edge is dashed (back edge) -->
+                            <line x1="300" y1="250" x2="160" y2="80" stroke="#999" stroke-width="2.5" stroke-dasharray="6,4"/>
+                            
+                            <!-- All other edges are solid -->
+                            <line x1="100" y1="250" x2="300" y2="250" stroke="#000" stroke-width="3.5"/>
+                            <line x1="100" y1="250" x2="160" y2="80" stroke="#000" stroke-width="3.5"/>
+                            <line x1="100" y1="250" x2="240" y2="120" stroke="#000" stroke-width="3.5"/>
+                            <line x1="300" y1="250" x2="240" y2="120" stroke="#000" stroke-width="3.5"/>
+                            <line x1="160" y1="80" x2="240" y2="120" stroke="#000" stroke-width="3.5"/>
+                            
+                            <!-- Vertices -->
+                            <circle cx="100" cy="250" r="6" fill="#000"/>
+                            <circle cx="300" cy="250" r="6" fill="#000"/>
+                            <circle cx="160" cy="80" r="6" fill="#000"/>
+                            <circle cx="240" cy="120" r="6" fill="#000"/>
+                            
+                            <!-- Labels -->
+                            <text x="75" y="270" font-family="serif" font-size="24" font-style="italic" font-weight="600">v₁</text>
+                            <text x="310" y="270" font-family="serif" font-size="24" font-style="italic" font-weight="600">v₂</text>
+                            <text x="135" y="70" font-family="serif" font-size="24" font-style="italic" font-weight="600">v₃</text>
+                            <text x="255" y="120" font-family="serif" font-size="24" font-style="italic" font-weight="600">v₄</text>
+                        </svg>
+                        <p class="figure-caption">Figure 1: Regular tetrahedron with vertex set V = {v₁,v₂,v₃,v₄}.</p>
+                    </div>
+                </div>
+                
+                <div class="rotation-section">
+                    <div class="rotation-content">
+                        <p><strong>Type 2: Corner Rotations (8 rotations)</strong></p>
+                        <ul>
+                            <li>Axis through vertex vᵢ and opposite face centroid</li>
+                            <li>Rotations by 120° and 240° (each creates a 3-cycle)</li>
+                            <li>4 vertices × 2 angles = 8 rotations</li>
+                            <li>Example: rotation about v₄ counterclockwise by 120° gives permutation (123)</li>
+                        </ul>
+                    </div>
+                    <div class="rotation-diagram-container">
+                        <img src="vert.png" alt="Corner rotation axis" class="rotation-diagram section-image">
+                    </div>
+                </div>
+                
+                <div class="rotation-section">
+                    <div class="rotation-content">
+                        <p><strong>Type 3: Edge Rotations (3 rotations)</strong></p>
+                        <ul>
+                            <li>Axis through midpoints of opposite edges</li>
+                            <li>180° rotation swaps both pairs of endpoints</li>
+                            <li>3 opposite edge pairs = 3 rotations</li>
+                            <li>Example: rotation about edge v₁v₂ ↔ v₃v₄ gives (12)(34)</li>
+                        </ul>
+                    </div>
+                    <div class="rotation-diagram-container">
+                        <img src="mid.png" alt="Edge rotation axis" class="rotation-diagram section-image">
+                    </div>
+                </div>
+                
+                <div class="rotation-section">
+                    <div class="rotation-content">
+                        <p><strong>Total:</strong> |Rot(T)| = 1 + 8 + 3 = 12 rotations</p>
+                        
+                        <p>All these permutations are even (3-cycles, 0-cycles, and products of two transpositions). The alternating group A₄ has order 12 and consists of all even permutations in S₄. Since we have 12 distinct rotations all mapping into A₄, we conclude:</p>
+                    </div>
+                    <div class="rotation-diagram-container">
+                        <div class="result-box">
+                            <p class="theorem-statement">Rot(T) ≅ A₄</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="insight-box">
+                    <h4>Why A₄? Understanding Even Permutations</h4>
+                    <p>Every permutation can be written as a product of transpositions (2-cycles). A permutation is <strong>even</strong> if it can be written as a product of an <em>even number</em> of transpositions, and <strong>odd</strong> otherwise.</p>
+                    
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>(123) = (12)(23) → product of 2 transpositions → <strong>even</strong></li>
+                        <li>(12)(34) = product of 2 transpositions → <strong>even</strong></li>
+                        <li>(12) = product of 1 transposition → <strong>odd</strong></li>
+                    </ul>
+                    
+                    <p><strong>Key fact:</strong> The set of all even permutations in S_n forms a subgroup called the <strong>alternating group A_n</strong>. For S₄, we have |A₄| = |S₄|/2 = 24/2 = 12.</p>
+                    
+                    <p>All rotations preserve orientation (they don't "flip" space), and are even permutations. This is why rotations naturally land in A₄.</p>
+                </div>
+                
+                <div class="rotation-section centered-section">
+                    <div class="rotation-content">
+                        <h3>Part 2: Adding Reflections Gives Full S₄</h3>
+                        <p>Now consider all symmetries, including reflections. A reflection across a plane through edge v₁v₂ and the midpoint of opposite edge v₃v₄ swaps vertices v₁ ↔ v₂ while fixing v₃ and v₄.</p>
+                        
+                        <p>This gives the transposition (12), which is an odd permutation. Since:</p>
+                        <ul>
+                            <li>Rot(T) generates all even permutations (A₄)</li>
+                            <li>We have at least one odd permutation (the reflection)</li>
+                            <li>This splits the group into even and odd cosets</li>
+                            <li>There are 6 possible transpositions due to reflection</li>
+                            <li>Composing reflection with the 3 cycle rotations gives 6 more unique symmetries called roto-reflections</li>
+                            <li>The reason that 6 reflection composed with the 8 rotations of the 3 cycles yields only 6 unique symmetries is because some of these compositions simplify to transpositions (pure reflections). Ex:(12) composed with (123) = (13)
+                            <li>12 even rotations + 12 odd reflections = 24 total permutations</li>
+                            <li>Therefore, the group generated by A₄ with an odd permutation is all of S₄</li>
+                        </ul>
+                        
+                        <p>We conclude that Ψ: G_T → S₄ is <strong>surjective</strong>.</p>
+                    </div>
+                    <div class="rotation-diagram-container">
+                        <img src="roto.png" alt="Reflection plane" class="rotation-diagram section-image">
+                    </div>
+                </div>
+                
+                <div class="rotation-section">
+                    <div class="rotation-content">
+                        <p>The symmetry group has exactly 24 elements, matching |S₄| = 4! = 24. Since Ψ is both <strong>injective</strong> and <strong>surjective</strong>, it is <strong>bijective</strong>. As a bijective homomorphism, Ψ is an <strong>isomorphism</strong>. Therefore:</p>
+                    </div>
+                    <div class="rotation-diagram-container">
+                        <div class="result-box">
+                            <p class="theorem-statement">G_T ≅ S₄ ∎</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="insight-box cycles-container">
+                    <h4>Understanding 4-Cycles: Rotoreflections</h4>
+                    
+                    <div class="cycles-grid">
+                        <div class="cycle-card">
+                            <h5>What are Rotoreflections?</h5>
+                            <p>A <strong>4-cycle</strong> like (1234) means: 1→2→3→4→1. These are the least intuitive symmetries of the tetrahedron, as they're neither pure rotations nor pure reflections.</p>
+                            
+                            <p>A <strong>rotoreflection</strong> (or improper rotation) combines:</p>
+                            <ul>
+                                <li>A rotation by some angle around an axis</li>
+                                <li>A reflection through a plane perpendicular to that axis</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="cycle-card">
+                            <h5>Example: How (1234) Works</h5>
+                            <p>Consider the transformation (1234) = (14)(123). We can geometrically realize this as:</p>
+                            <ol>
+                                <li>Reflect through the plane containing edge v₁v₄ (swaps v₂ ↔ v₃)</li>
+                                <li>Rotate 120° around the v₄ axis (cycles v₁→v₂→v₃)</li>
+                            </ol>
+                            <p>The net effect: v₁→v₂, v₂→v₃, v₃→v₄, v₄→v₁ (a 4-cycle)</p>
+                        </div>
+                        
+                        <div class="cycle-card">
+                            <h5>Why They're Odd Permutations</h5>
+                            <p>A 4-cycle can be written as (1234) = (12)(23)(34), which is a product of <em>three</em> transpositions, making it an odd permutation.</p>
+                            
+                            <p>Any composition of a rotation (even) and a reflection (odd) must be odd.</p>
+                            
+                            <p><strong>Complete set of 4-cycles in G_T:</strong></p>
+                            <p>(1234), (1243), (1324), (1342), (1423), (1432)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deeper Connections -->
+        <section id="connections" class="section">
+            <h1>⊞ The Group Structure: Cayley Table</h1>
+            
+            <div class="content-box">
+                <h2>Showing Closure & Inverses</h2>
+                <p>A <strong>Cayley table</strong> (also called a multiplication table or composition table) shows how every pair of group elements combines under the group operation (here composition of permutations).</p>
+                <p>It also demonstrates <strong>closure</strong> as the group operation applied to elements of the set G_T results in another element of the set.</p>
+                <p>The existence of <strong>inverses</strong> is shown by the identity element existing in every column as a composition of two symmetries. Essentially, each isometry can be undone by a reverse motion that is also a symmetry of G_T.</p>
+                <p><strong>How to read the table:</strong> To find a ∘ b (read "a composed with b"), find row a and column b. The entry is the result of applying b first, then a.</p>
+                
+                <h3>Partial Cayley Table for S₄</h3>
+                <p>The full table for all 24 elements would be 24×24 = 576 entries. <a href="https://nrs-projects.humboldt.edu/~csr53/tetra/cayley_full.html" target="_blank" rel="noopener">(Full Cayley table)</a> Here's a representative sample showing key elements:</p>
+                
+                <div class="cayley-table-container">
+                    <table class="cayley-table">
+                        <tr>
+                            <th>∘</th>
+                            <th>(1)</th>
+                            <th>(12)</th>
+                            <th>(123)</th>
+                            <th>(12)(34)</th>
+                            <th>(1234)</th>
+                        </tr>
+                        <tr>
+                            <th>(1)</th>
+                            <td>(1)</td>
+                            <td>(12)</td>
+                            <td>(123)</td>
+                            <td>(12)(34)</td>
+                            <td>(1234)</td>
+                        </tr>
+                        <tr>
+                            <th>(12)</th>
+                            <td>(12)</td>
+                            <td>(1)</td>
+                            <td>(23)</td>
+                            <td>(34)</td>
+                            <td>(243)</td>
+                        </tr>
+                        <tr>
+                            <th>(123)</th>
+                            <td>(123)</td>
+                            <td>(13)</td>
+                            <td>(132)</td>
+                            <td>(143)</td>
+                            <td>(13)(24)</td>
+                        </tr>
+                        <tr>
+                            <th>(12)(34)</th>
+                            <td>(12)(34)</td>
+                            <td>(34)</td>
+                            <td>(243)</td>
+                            <td>(1)</td>
+                            <td>(1432)</td>
+                        </tr>
+                        <tr>
+                            <th>(1234)</th>
+                            <td>(1234)</td>
+                            <td>(134)</td>
+                            <td>(14)(23)</td>
+                            <td>(1342)</td>
+                            <td>(13)</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="rotation-section">
+                    <div class="rotation-content">
+                        <h3>Key Observations</h3>
+                        <ul>
+                            <li><strong>Identity row/column:</strong> (1) leaves everything unchanged</li>
+                            <li><strong>Inverses:</strong> (12) ∘ (12) = (1), so (12) is its own inverse</li>
+                            <li><strong>Non-commutativity:</strong> (12) ∘ (123) ≠ (123) ∘ (12), showing S₄ is non-abelian</li>
+                            <li><strong>Closure:</strong> Every entry is another element of S₄</li>
+                            <li><strong>Even × Even = Even:</strong> (123) ∘ (12)(34) = (243), both in A₄</li>
+                            <li><strong>Even × Odd = Odd:</strong> (12) ∘ (123) = (13), mixing types</li>
+                        </ul>
+                    </div>
+                    <div class="rotation-diagram-container">
+                        <div class="observation-box">
+                            <p><strong>Why this matters:</strong> The Cayley table reveals the internal structure of the group. Two groups are isomorphic if and only if their Cayley tables have the same pattern (up to relabeling). This table is the "fingerprint" of S₄.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- QR Code Section -->
+        <section id="qr-code" class="section">
+            <h1>Testing the Cayley Table Yourself</h1>
+            
+            <div class="content-box">
+                <div class="qr-box">
+                    <div class="qr-content">
+                        <h2>Scan to Validate</h2>
+                        <p>Scan this QR code to access the interactive visualization. The Cayley table isn't just theoretical,  you can verify it by composing transformations and watching the tetrahedron.</p>
+                        
+                        <p><strong>Try this:</strong> According to the table, (12) ∘ (123) = (13). Test it by clicking (123), then (12), then Reset and click (13). The vertex configurations should match.</p>
+                    </div>
+                    <div class="qr-image">
+                        <img src="qrcode.png" alt="QR Code to this presentation" class="qr-code">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization Section -->
+        <section id="visualization" class="section">
+            <h1>▲ Interactive Visualization</h1>
+            
+            <div class="visualization-wrapper">
+                <div class="canvas-area">
+                    <div id="canvas-container"></div>
+                </div>
+                
+                <div class="controls-area">
+                    <div class="controls-header">
+                        <h3>Symmetry Operations</h3>
+                        <p class="viz-intro">Explore the 24 symmetries of the regular tetrahedron.</p>
+                    </div>
+                    
+                    <div class="symmetry-groups">
+                        <div class="symmetry-group">
+                            <h4>Identity</h4>
+                            <div class="button-grid" id="identity-group"></div>
+                        </div>
+                        
+                        <div class="symmetry-group">
+                            <h4>Rotations (A₄)</h4>
+                            <div class="button-grid" id="rotation-group"></div>
+                        </div>
+                        
+                        <div class="symmetry-group">
+                            <h4>Reflections</h4>
+                            <div class="button-grid" id="reflection-group"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="reset-section">
+                        <button id="reset-btn" class="reset-button">
+                            <span>↻</span> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deeper Connections -->
+        <section id="applications" class="section">
+            <h1>⊕ Where S₄ Appears in Nature and Science</h1>
+            
+            <div class="content-box">
+                <h2>The Ubiquity of S₄</h2>
+                <p>The structure we've detailed, the group S₄, appears throughout mathematics and nature in seemingly unrelated contexts. This is the power of abstract algebra: once we understand a group structure, we begin to recognize it everywhere.</p>
+                
+                <div class="application-item">
+                    <div class="application-content">
+                        <h3>1. The Foundation of 3D Space</h3>
+                        <p><strong>Computational Geometry & Computer Graphics</strong></p>
+                        <p>The tetrahedron is the simplest 3D polytope and serves as the building block for computational 3D modeling. Every complex 3D shape can be decomposed into tetrahedra (tetrahedral mesh). The symmetry group governs:</p>
+                        <ul>
+                            <li>Mesh topology invariants</li>
+                            <li>Subdivision algorithms</li>
+                            <li>3D shape recognition and alignment</li>
+                        </ul>
+                        <p>When we triangulate space or model physical simulations, we're implicitly working within the S₄ structure.</p>
+                    </div>
+                    <img src="tetmesh.png" alt="Tetrahedral mesh" class="application-image">
+                </div>
+                
+                <div class="application-item">
+                    <div class="application-content">
+                        <h3>2. The Chemistry of Life</h3>
+                        <p><strong>Tetrahedral Carbon Bonding</strong></p>
+                        <p>Carbon's four valence electrons arrange in a tetrahedral geometry (sp³ hybridization). This tetrahedral structure allows carbon to form the complex molecules essential for life:</p>
+                        <ul>
+                            <li>Stereochemistry (chirality) of organic molecules is a result of the A_4 symmetries being enforced when carbon bonds with <em>different</em> molecules</li>
+                            <li>DNA backbone structure</li>
+                            <li>Protein folding geometry</li>
+                        </ul>
+                        <p>The S₄ symmetry governs how carbon-based building blocks fit together, enabling the molecular complexity of biology.</p>
+                    </div>
+                    <img src="carbonD.png" alt="Tetrahedral carbon bonding" class="application-image">
+                </div>
+                
+                <div class="application-item">
+                    <div class="application-content">
+                        <h3>3. Deep Learning & Neural Networks</h3>
+                        <p><strong>Neural Collapse to Simplex ETF</strong></p>
+                        <p>In deep learning, trained neural networks exhibit a phenomenon called "neural collapse": the final layer representations of each class collapse to vertices of a simplex equiangular tight frame (ETF).</p>
+                        <p>For 4 classes, this simplex is precisely a regular tetrahedron in feature space, with symmetries governed by S₄. This geometric structure explains:</p>
+                        <ul>
+                            <li>Why networks generalize well</li>
+                            <li>Optimal classification boundaries</li>
+                            <li>Transfer learning behavior</li>
+                        </ul>
+                    </div>
+                    <img src="NC_animation.gif" alt="Neural collapse to simplex" class="application-image">
+                </div>
+                
+                <div class="application-item">
+                    <div class="application-content">
+                        <h3>4. Galois Theory & Solvability</h3>
+                        <p><strong>The Last Solvable Symmetric Group</strong></p>
+                        <p>S₄ holds a special place in Galois theory as the last symmetric group that is solvable. This connects directly to polynomial equations:</p>
+                        <ul>
+                            <li>Quadratic equations (degree 2) → S₂ (solvable)</li>
+                            <li>Cubic equations (degree 3) → S₃ (solvable)</li>
+                            <li>Quartic equations (degree 4) → S₄ (solvable)</li>
+                            <li>Quintic equations (degree 5) → S₅ (<strong>unsolvable</strong>)</li>
+                        </ul>
+                        <p>The solvability of S₄ explains why there exists a formula for solving fourth-degree polynomial equations (Ferrari's method), but no such formula exists for degree 5 and higher. The symmetries of the tetrahedron encode the structure of quartic polynomials.</p>
+                    </div>
+                    <img src="galois.png" alt="Polynomial solvability" class="application-image">
+                </div>
+                
+                <div class="unity-section">
+                    <div class="unity-content">
+                        <h2>The Unity of Mathematics</h2>
+                        <p>These connections show how abstract structures transcend their original contexts. The group S₄ appears in:</p>
+                        <ul>
+                            <li>Geometry (tetrahedron symmetries)</li>
+                            <li>Algebra (permutations and polynomials)</li>
+                            <li>Topology (3D mesh structures)</li>
+                            <li>Chemistry (molecular bonding)</li>
+                            <li>Machine Learning (neural network geometry)</li>
+                        </ul>
+                        <p>This is the essence of abstract algebra: by identifying what is "the same" across different domains, we uncover the unity underlying diverse mathematical phenomena. The tetrahedron's symmetries are not merely a geometric curiosity, they are a fundamental pattern woven throughout mathematics and nature.</p>
+                    </div>
+                    <img src="mathland.png" alt="Unity of mathematical domains" class="unity-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- References Section -->
+        <section id="references" class="section">
+            <h1>⎗ References & Further Reading</h1>
+            
+            <div class="content-box">
+                <h2>Download Formal Paper</h2>
+                <div class="download-box">
+                    <p>For the complete formal proof with rigorous mathematical detail:</p>
+                    <a href="tetrahedron_symmetry_paper.pdf" class="download-button" download>
+                        📄 Download Full Paper (PDF)
+                    </a>
+                    <p class="download-note"><em>The Symmetry Group of a Regular Tetrahedron is S₄</em> - Courtney Rowe</p>
+                </div>
+                
+                <h3>References</h3>
+                
+                <div class="reference-item">
+                    <p><strong>Plato</strong> (circa 380 BCE). <em>Republic</em>, Book VII.</p>
+                    <p class="reference-note">Classical philosophical text on the nature of reality, knowledge, truth.</p>
+                </div>
+                
+                <div class="reference-item">
+                    <p><strong>Judson, Thomas W.</strong> (2022). <em>Abstract Algebra: Theory and Applications</em> (Annual Edition). Available at: <a href="http://abstract.pugetsound.edu" target="_blank">http://abstract.pugetsound.edu</a></p>
+                    <p class="reference-note">Comprehensive open-source textbook</p>
+                </div>
+                
+                <div class="reference-item">
+                    <p><strong>Papyan, Vardan; Han, X.Y.; Donoho, David L.</strong> (2020). "Prevalence of Neural Collapse during the terminal phase of deep learning training"</p>
+                    <p class="reference-note">Discovery of neural collapse to simplex ETF structures in deep learning.</p>
+                </div>
+                
+                <div class="reference-item">
+                    <p><strong>Coxeter, H.S.M.</strong> (1973). <em>Regular Polytopes</em> (3rd ed.). Dover Publications.</p>
+                    <p class="reference-note">Text on symmetry groups of regular polyhedra.</p>
+                </div>
+                
+                <div class="reference-item">
+                    <p><strong>Galois, Évariste</strong> (1846, posthumous). <em>Mémoire sur les conditions de résolubilité des équations par radicaux</em>.</p>
+                    <p class="reference-note">Connecting group theory to polynomial solvability.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Abstract Algebra Final Presentation | Courtney Rowe</p>
+        <p>California State Polytechnic University, Humboldt</p>
+        <p>With gratitude to Dr. Evans for an inspiring course</p>
+        <p><a href="https://github.com/EpicormicSprout" target="_blank" rel="noopener">GitHub</a></p>
+    </footer>
+    
+    <script src="symmetry.js"></script>
+
+</body>
+</html>

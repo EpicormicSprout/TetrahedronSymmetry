@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Cayley Table for S₄</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            font-family: serif;
+        }
+        .note {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 15px;
+            background: white;
+            border-left: 4px solid #333;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            text-align: center;
+            font-size: 11px;
+            min-width: 60px;
+        }
+        th {
+            background: #333;
+            color: white;
+            font-weight: bold;
+        }
+        tr:first-child th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        td:first-child {
+            background: #333;
+            color: white;
+            font-weight: bold;
+            position: sticky;
+            left: 0;
+            z-index: 5;
+        }
+        tr:nth-child(even) td:not(:first-child) {
+            background: #f9f9f9;
+        }
+        .identity {
+            background: #ffe6e6 !important;
+            font-weight: bold;
+        }
+        .even {
+            color: #006600;
+        }
+        .odd {
+            color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+    <h1>Complete Cayley Table for S₄</h1>
+    
+    <div class="note">
+        <p><strong>How to read:</strong> To find a ∘ b (composition), find row <em>a</em> and column <em>b</em>. The entry shows the result of applying <em>b</em> first, then <em>a</em>.</p>
+        <p><strong>Color coding:</strong> Even permutations (A₄) in <span class="even">green</span>, odd permutations in <span class="odd">red</span>.</p>
+        <p><strong>Identity cells:</strong> Highlighted in pink - these show inverse pairs where a ∘ b = (1).</p>
+    </div>
+
+    <table>
+        <tr>
+            <th>∘</th>
+            <th>(1)</th>
+            <th>(12)</th>
+            <th>(13)</th>
+            <th>(14)</th>
+            <th>(23)</th>
+            <th>(24)</th>
+            <th>(34)</th>
+            <th>(123)</th>
+            <th>(132)</th>
+            <th>(124)</th>
+            <th>(142)</th>
+            <th>(134)</th>
+            <th>(143)</th>
+            <th>(234)</th>
+            <th>(243)</th>
+            <th>(12)(34)</th>
+            <th>(13)(24)</th>
+            <th>(14)(23)</th>
+            <th>(1234)</th>
+            <th>(1243)</th>
+            <th>(1324)</th>
+            <th>(1342)</th>
+            <th>(1423)</th>
+            <th>(1432)</th>
+        </tr>
+        <tr>
+            <td>(1)</td>
+            <td class="even identity">(1)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(34)</td>
+            <td class="even">(123)</td>
+            <td class="even">(132)</td>
+            <td class="even">(124)</td>
+            <td class="even">(142)</td>
+            <td class="even">(134)</td>
+            <td class="even">(143)</td>
+            <td class="even">(234)</td>
+            <td class="even">(243)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(14)(23)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(1432)</td>
+        </tr>
+        <tr>
+            <td>(12)</td>
+            <td class="odd">(12)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(132)</td>
+            <td class="even">(142)</td>
+            <td class="even">(123)</td>
+            <td class="even">(124)</td>
+            <td class="even">(12)(34)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(1423)</td>
+            <td class="even">(234)</td>
+            <td class="even">(243)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(134)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(143)</td>
+        </tr>
+        <tr>
+            <td>(13)</td>
+            <td class="odd">(13)</td>
+            <td class="even">(123)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(143)</td>
+            <td class="even">(132)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(134)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(1432)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(124)</td>
+            <td class="even">(243)</td>
+            <td class="even">(234)</td>
+            <td class="even">(142)</td>
+            <td class="even">(14)(23)</td>
+        </tr>
+        <tr>
+            <td>(14)</td>
+            <td class="odd">(14)</td>
+            <td class="even">(124)</td>
+            <td class="even">(134)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(142)</td>
+            <td class="even">(143)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(23)</td>
+            <td class="even">(123)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(132)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(234)</td>
+            <td class="even">(243)</td>
+        </tr>
+        <tr>
+            <td>(23)</td>
+            <td class="odd">(23)</td>
+            <td class="even">(132)</td>
+            <td class="even">(123)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(243)</td>
+            <td class="even">(234)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(14)</td>
+            <td class="even">(134)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(124)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(143)</td>
+            <td class="even">(142)</td>
+        </tr>
+        <tr>
+            <td>(24)</td>
+            <td class="odd">(24)</td>
+            <td class="even">(142)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(124)</td>
+            <td class="even">(234)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(243)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(1234)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(143)</td>
+            <td class="even">(134)</td>
+            <td class="even">(132)</td>
+            <td class="even">(123)</td>
+            <td class="even">(12)(34)</td>
+        </tr>
+        <tr>
+            <td>(34)</td>
+            <td class="odd">(34)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(143)</td>
+            <td class="even">(134)</td>
+            <td class="even">(243)</td>
+            <td class="even">(234)</td>
+            <td class="even identity">(1)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(1324)</td>
+            <td class="even">(124)</td>
+            <td class="even">(123)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(142)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(132)</td>
+        </tr>
+        <tr>
+            <td>(123)</td>
+            <td class="even">(123)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(1234)</td>
+            <td class="even">(132)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(143)</td>
+            <td class="even">(234)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(124)</td>
+            <td class="even">(134)</td>
+            <td class="even">(243)</td>
+            <td class="even">(142)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(14)</td>
+        </tr>
+        <tr>
+            <td>(132)</td>
+            <td class="even">(132)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(1342)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(123)</td>
+            <td class="even">(243)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(142)</td>
+            <td class="even">(134)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(234)</td>
+            <td class="even">(124)</td>
+            <td class="even">(143)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1423)</td>
+        </tr>
+        <tr>
+            <td>(124)</td>
+            <td class="even">(124)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1243)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(134)</td>
+            <td class="even">(142)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(243)</td>
+            <td class="even">(123)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(143)</td>
+            <td class="even">(132)</td>
+            <td class="even">(234)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(34)</td>
+        </tr>
+        <tr>
+            <td>(142)</td>
+            <td class="even">(142)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1432)</td>
+            <td class="even">(234)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(124)</td>
+            <td class="even">(132)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(143)</td>
+            <td class="even">(243)</td>
+            <td class="even">(134)</td>
+            <td class="even">(123)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(1243)</td>
+        </tr>
+        <tr>
+            <td>(134)</td>
+            <td class="even">(134)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(13)</td>
+            <td class="even">(124)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(234)</td>
+            <td class="even">(143)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(132)</td>
+            <td class="even">(123)</td>
+            <td class="even">(142)</td>
+            <td class="even">(243)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(23)</td>
+        </tr>
+        <tr>
+            <td>(143)</td>
+            <td class="even">(143)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(14)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(243)</td>
+            <td class="even">(123)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(134)</td>
+            <td class="even">(142)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(124)</td>
+            <td class="even">(234)</td>
+            <td class="even">(132)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(1324)</td>
+        </tr>
+        <tr>
+            <td>(234)</td>
+            <td class="even">(234)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(23)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(142)</td>
+            <td class="even">(134)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(123)</td>
+            <td class="even">(243)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(132)</td>
+            <td class="even">(143)</td>
+            <td class="even">(124)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(12)</td>
+        </tr>
+        <tr>
+            <td>(243)</td>
+            <td class="even">(243)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(24)</td>
+            <td class="even">(143)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(132)</td>
+            <td class="even">(124)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(234)</td>
+            <td class="even">(142)</td>
+            <td class="even">(123)</td>
+            <td class="even">(134)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(1342)</td>
+        </tr>
+        <tr>
+            <td>(12)(34)</td>
+            <td class="even">(12)(34)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(12)</td>
+            <td class="even">(243)</td>
+            <td class="even">(143)</td>
+            <td class="even">(234)</td>
+            <td class="even">(134)</td>
+            <td class="even">(142)</td>
+            <td class="even">(132)</td>
+            <td class="even">(124)</td>
+            <td class="even">(123)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(13)(24)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(13)</td>
+        </tr>
+        <tr>
+            <td>(13)(24)</td>
+            <td class="even">(13)(24)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(1324)</td>
+            <td class="even">(142)</td>
+            <td class="even">(234)</td>
+            <td class="even">(143)</td>
+            <td class="even">(123)</td>
+            <td class="even">(243)</td>
+            <td class="even">(124)</td>
+            <td class="even">(132)</td>
+            <td class="even">(134)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(12)(34)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1234)</td>
+        </tr>
+        <tr>
+            <td>(14)(23)</td>
+            <td class="even">(14)(23)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(1423)</td>
+            <td class="even">(134)</td>
+            <td class="even">(124)</td>
+            <td class="even">(132)</td>
+            <td class="even">(243)</td>
+            <td class="even">(123)</td>
+            <td class="even">(234)</td>
+            <td class="even">(143)</td>
+            <td class="even">(142)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even identity">(1)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(24)</td>
+        </tr>
+        <tr>
+            <td>(1234)</td>
+            <td class="odd">(1234)</td>
+            <td class="even">(134)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(234)</td>
+            <td class="even">(124)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(123)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(24)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(132)</td>
+            <td class="even">(142)</td>
+            <td class="even">(143)</td>
+            <td class="even">(243)</td>
+            <td class="even identity">(1)</td>
+        </tr>
+        <tr>
+            <td>(1243)</td>
+            <td class="odd">(1243)</td>
+            <td class="even">(143)</td>
+            <td class="even">(243)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(123)</td>
+            <td class="even">(124)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(1342)</td>
+            <td class="even">(142)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(234)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(132)</td>
+            <td class="even">(134)</td>
+        </tr>
+        <tr>
+            <td>(1324)</td>
+            <td class="odd">(1324)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(124)</td>
+            <td class="even">(243)</td>
+            <td class="even">(134)</td>
+            <td class="even">(132)</td>
+            <td class="even">(13)(24)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(34)</td>
+            <td class="even">(143)</td>
+            <td class="even">(142)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(123)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(234)</td>
+        </tr>
+        <tr>
+            <td>(1342)</td>
+            <td class="odd">(1342)</td>
+            <td class="even">(234)</td>
+            <td class="even">(142)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(134)</td>
+            <td class="even">(132)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1243)</td>
+            <td class="even">(243)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(143)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(124)</td>
+            <td class="even">(123)</td>
+        </tr>
+        <tr>
+            <td>(1423)</td>
+            <td class="odd">(1423)</td>
+            <td class="even">(13)(24)</td>
+            <td class="even">(234)</td>
+            <td class="even">(123)</td>
+            <td class="even">(142)</td>
+            <td class="even">(143)</td>
+            <td class="even">(14)(23)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(13)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(1432)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(12)</td>
+            <td class="even">(132)</td>
+            <td class="even">(134)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(243)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(124)</td>
+        </tr>
+        <tr>
+            <td>(1432)</td>
+            <td class="odd">(1432)</td>
+            <td class="even">(243)</td>
+            <td class="even">(12)(34)</td>
+            <td class="even">(132)</td>
+            <td class="even">(143)</td>
+            <td class="even">(14)(23)</td>
+            <td class="even">(142)</td>
+            <td class="odd">(34)</td>
+            <td class="odd">(1243)</td>
+            <td class="odd">(23)</td>
+            <td class="odd">(1324)</td>
+            <td class="odd">(12)</td>
+            <td class="odd">(1342)</td>
+            <td class="odd">(14)</td>
+            <td class="odd">(1423)</td>
+            <td class="odd">(24)</td>
+            <td class="odd">(1234)</td>
+            <td class="odd">(13)</td>
+            <td class="even identity">(1)</td>
+            <td class="even">(234)</td>
+            <td class="even">(123)</td>
+            <td class="even">(124)</td>
+            <td class="even">(134)</td>
+            <td class="even">(13)(24)</td>
+        </tr>
+    </table>
+
+</body>
+</html>
